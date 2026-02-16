@@ -1,0 +1,17 @@
+{
+    "name": "queue-app",
+    "version": "1.0.0",
+    "description": "Queue Management System",
+    "main": "web/index.html",
+    "scripts": {
+        "build": "echo 'Build completed'",
+        "android": "npx cap sync android && npx cap open android"
+    },
+    "dependencies": {
+        "@capacitor/core": "^8.0.0"
+    },
+    "devDependencies": {
+        "@capacitor/android": "^5.7.8",
+        "@capacitor/cli": "^5.7.8"
+    }
+}

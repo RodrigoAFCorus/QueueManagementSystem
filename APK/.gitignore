@@ -1,0 +1,64 @@
+# ANDROID BUILD ARTIFACTS
+android/app/build/
+android/build/
+android/.gradle/
+android/local.properties
+*.apk
+*.aab
+*.aar
+
+# GRADLE
+.gradle/
+gradle-wrapper.jar
+gradlew
+gradlew.bat
+
+# CAPACITOR GENERATED FILES
+android/.capacitor/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
+
+# NODE.JS / NPM
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+
+# ANDROID STUDIO / IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+*.eml
+.DS_Store
+Thumbs.db
+android/captures/
+android/.externalNativeBuild/
+android/.cxx/
+
+# API CREDENTIALS / SECRETS
+config.json
+web/config.json
+*.env
+.env.*
+secrets.json
+
+# LOGS
+logs/
+*.log
+
+# OS FILES
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# KEYSTORE (SIGNING KEYS)
+*.jks
+*.keystore
+keystore.properties

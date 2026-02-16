@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Queue Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Prevenir selección de texto y mejoras de rendimiento */
+        * {
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        
+        /* Mejorar rendering en Android */
+        html {
+            text-size-adjust: 100%;
+            -webkit-text-size-adjust: 100%;
+        }
+        
+        body {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        /* Estilos para el botón y modal (se añaden aquí para no modificar styles.css) */
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+        
+        .footer-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+        }
+        
+        .footer-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .config-btn-footer {
+            background: transparent;
+            border: none;
+            color: #495057;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        
+        .config-btn-footer:hover {
+            background: rgba(54, 169, 86, 0.1);
+            color: #36A956;
+            opacity: 1;
+        }
+        
+        /* Modal de configuración */
+        .config-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(3px);
+        }
+        
+        .config-modal-content {
+            background: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 420px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
+            animation: modalSlideIn 0.3s ease;
+        }
+        
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .config-modal-header {
+            background: #36A956;
+            color: white;
+            padding: 18px 20px;
+            border-radius: 12px 12px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .config-modal-header h3 {
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .config-modal-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            line-height: 1;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+        
+        .config-modal-close:hover {
+            opacity: 1;
+        }
+        
+        .config-modal-body {
+            padding: 20px;
+        }
+        
+        .config-form-group {
+            margin-bottom: 18px;
+        }
+        
+        .config-form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #162f23;
+            font-size: 0.95rem;
+        }
+        
+        .config-input {
+            width: 100%;
+            padding: 11px 14px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+        
+        .config-input:focus {
+            border-color: #36A956;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(54, 169, 86, 0.1);
+        }
+        
+        .config-modal-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 25px;
+        }
+        
+        .config-btn-primary, .config-btn-cancel {
+            padding: 13px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .config-btn-primary {
+            background: #36A956;
+            color: white;
+        }
+        
+        .config-btn-primary:hover {
+            background: #2d8f48;
+            transform: translateY(-1px);
+        }
+        
+        .config-btn-cancel {
+            background: #f8f9fa;
+            color: #6c757d;
+            border: 1px solid #dee2e6;
+        }
+        
+        .config-btn-cancel:hover {
+            background: #e9ecef;
+        }
+        
+        .config-status {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            display: none;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+        
+        .config-status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+        
+        .config-status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+        
+        @media (max-width: 768px) {
+            .config-modal-content {
+                width: 95%;
+                max-width: 380px;
+                margin: 10px;
+            }
+            
+            .config-btn-footer {
+                width: 28px;
+                height: 28px;
+                font-size: 0.85rem;
+            }
+            
+            .footer-right {
+                font-size: 0.85rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .footer {
+                padding: 10px 15px !important;
+                font-size: 0.8rem;
+            }
+            
+            .config-btn-footer {
+                width: 26px;
+                height: 26px;
+                font-size: 0.8rem;
+            }
+            
+            #last-update {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER FIJO -->
+        <div class="header">
+            <h1>Queue Management System</h1>
+        </div>
+
+        <!-- NEXT IN LINE -->
+        <div class="first-in-queue" id="first-in-queue" style="display: none;">
+            <div class="first-header">
+                <h2>NEXT IN LINE</h2>
+            </div>
+            <div class="first-details">
+                <div class="first-item">
+                    <div class="first-label">Position</div>
+                    <div class="first-value" id="first-position">--</div>
+                </div>
+                <div class="first-item">
+                    <div class="first-label">Driver</div>
+                    <div class="first-value" id="first-name">--</div>
+                </div>
+                <div class="first-item">
+                    <div class="first-label">Truck Plate</div>
+                    <div class="first-value" id="first-truck">--</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TABLE -->
+        <div class="content-area">
+            <div id="loading" class="loading">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>Loading queue data...</p>
+            </div>
+
+            <div id="table-section" class="table-section" style="display: none;">
+                <div class="table-container">
+                    <div class="table-wrapper">
+                        <table class="main-table">
+                            <thead>
+                                <tr>
+                                    <th><i class="fas fa-list-ol"></i> Position</th>
+                                    <th><i class="fas fa-user"></i> Driver</th>
+                                    <th><i class="fas fa-truck"></i> Truck Plate</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-body">
+                                <!-- 5 fixed rows -->
+                                <tr><td></td><td></td><td></td><td></td></tr>
+                                <tr><td></td><td></td><td></td><td></td></tr>
+                                <tr><td></td><td></td><td></td><td></td></tr>
+                                <tr><td></td><td></td><td></td><td></td></tr>
+                                <tr><td></td><td></td><td></td><td></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER  -->
+        <div class="footer">
+            <div class="footer-left">
+                <div class="connection-status">
+                    <i class="fas fa-circle connected"></i>
+                    <span>Connected - Auto-refresh every 30 seconds</span>
+                </div>
+            </div>
+            <div class="footer-right">
+                <div>Last update: <span id="last-update">Just now</span></div>
+                <button id="config-btn-footer" class="config-btn-footer" title="Configuración">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONFIGURATION MODAL -->
+    <div id="config-modal" class="config-modal">
+        <div class="config-modal-content">
+            <div class="config-modal-header">
+                <h3><i class="fas fa-cog"></i> API Configuration</h3>
+                <button class="config-modal-close">&times;</button>
+            </div>
+
+            <div class="config-modal-body">
+                <div class="config-form-group">
+                    <label for="config-api-url">API URL:</label>
+                    <input type="text"
+                        id="config-api-url"
+                        placeholder="https://your-api.com/endpoint"
+                        class="config-input">
+                </div>
+
+                <div class="config-form-group">
+                    <label for="config-api-token">API Token:</label>
+                    <input type="password"
+                        id="config-api-token"
+                        placeholder="Your secret token"
+                        class="config-input">
+                </div>
+
+                <div class="config-form-group">
+                    <label for="config-refresh-interval">Refresh every (seconds):</label>
+                    <input type="number"
+                        id="config-refresh-interval"
+                        value="30"
+                        min="5"
+                        max="300"
+                        class="config-input">
+                </div>
+
+                <div class="config-form-group">
+                    <label for="config-font-scale">Font Size Scale:</label>
+                    <input type="number"
+                        id="config-font-scale"
+                        value="1.0"
+                        min="0"
+                        step="0.01"
+                        class="config-input">
+                    <small style="display: block; margin-top: 5px; color: #6c757d; font-size: 0.85rem;">
+                        1.0 = Normal size | 1.2 = 20% larger | 0.8 = 20% smaller
+                    </small>
+                </div>
+
+                <div class="config-modal-buttons">
+                    <button id="config-save-btn" class="config-btn-primary">
+                        <i class="fas fa-save"></i> Save Configuration
+                    </button>
+                    <button id="config-cancel-btn" class="config-btn-cancel">
+                        Cancel
+                    </button>
+                </div>
+
+                <div class="config-status" id="config-status"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

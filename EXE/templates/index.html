@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Queue Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER FIJO -->
+        <div class="header">
+            <h1>Queue Management System</h1>
+        </div>
+
+        <!-- NEXT IN LINE -->
+        <div class="first-in-queue" id="first-in-queue" style="display: none;">
+            <div class="first-header">
+                <h2>NEXT IN LINE</h2>
+            </div>
+            <div class="first-details">
+                <div class="first-item">
+                    <div class="first-label">Position</div>
+                    <div class="first-value" id="first-position">--</div>
+                </div>
+                <div class="first-item">
+                    <div class="first-label">Driver</div>
+                    <div class="first-value" id="first-name">--</div>
+                </div>
+                <div class="first-item">
+                    <div class="first-label">Truck Plate</div>
+                    <div class="first-value" id="first-truck">--</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TABLA -->
+        <div class="content-area">
+            <div id="loading" class="loading">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>Loading queue data...</p>
+            </div>
+
+            <div id="table-section" class="table-section" style="display: none;">
+                <div class="table-container">
+                    <div class="table-wrapper">
+                        <table class="main-table">
+                            <thead>
+                                <tr>
+                                    <th><i class="fas fa-list-ol"></i> Position</th>
+                                    <th><i class="fas fa-user"></i> Driver</th>
+                                    <th><i class="fas fa-truck"></i> Truck Plate</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-body">
+                                <tr><td></td><td></td><td></td></tr>
+                                <tr><td></td><td></td><td></td></tr>
+                                <tr><td></td><td></td><td></td></tr>
+                                <tr><td></td><td></td><td></td></tr>
+                                <tr><td></td><td></td><td></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER CON BOTÓN DE CONFIGURACIÓN -->
+        <div class="footer">
+            <div class="footer-left">
+                <div class="connection-status">
+                    <i class="fas fa-circle connected"></i>
+                    <span>Connected - Auto-refresh every 30 seconds</span>
+                </div>
+            </div>
+            <div class="footer-right">
+                <div>Last update: <span id="last-update">Just now</span></div>
+                <button id="config-btn-footer" class="config-btn-footer" title="Configuración">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE CONFIGURACIÓN -->
+    <div id="config-modal" class="config-modal">
+        <div class="config-modal-content">
+            <div class="config-modal-header">
+                <h3><i class="fas fa-cog"></i> Configuration</h3>
+                <button class="config-modal-close">&times;</button>
+            </div>
+
+            <div class="config-modal-body">
+                <div class="config-form-group">
+                    <label for="config-api-url">API URL:</label>
+                    <input type="text"
+                           id="config-api-url"
+                           placeholder="https://your-api.com/endpoint"
+                           class="config-input">
+                </div>
+
+                <div class="config-form-group">
+                    <label for="config-api-token">API Token:</label>
+                    <input type="password"
+                           id="config-api-token"
+                           placeholder="Your secret token"
+                           class="config-input">
+                </div>
+
+                <div class="config-form-group">
+                    <label for="config-refresh-interval">Refresh every (seconds):</label>
+                    <input type="number"
+                           id="config-refresh-interval"
+                           value="30"
+                           min="5"
+                           max="300"
+                           class="config-input">
+                </div>
+
+                <div class="config-form-group">
+                    <label for="config-font-scale">Font Size Scale:</label>
+                    <input type="number"
+                           id="config-font-scale"
+                           value="1.0"
+                           step="0.1"
+                           class="config-input">
+                    <small style="display: block; margin-top: 5px; color: #6c757d; font-size: 0.85rem;">
+                        1.0 = Normal | 1.5 = 50% larger | 2.0 = Double size
+                    </small>
+                </div>
+
+                <div class="config-modal-buttons">
+                    <button id="config-save-btn" class="config-btn-primary">
+                        <i class="fas fa-save"></i> Save Configuration
+                    </button>
+                    <button id="config-cancel-btn" class="config-btn-cancel">
+                        Cancel
+                    </button>
+                </div>
+
+                <div class="config-status" id="config-status"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

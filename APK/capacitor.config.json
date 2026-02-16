@@ -1,0 +1,12 @@
+{
+  "appId": "com.example.apppantallasalaespera",
+  "appName": "Queue System",
+  "webDir": "web",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": true,
+    "webContentsDebuggingEnabled": true
+  }
+}
